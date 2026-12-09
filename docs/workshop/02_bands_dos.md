@@ -26,13 +26,13 @@ These are available on the virtual machines.
 ## Example files:
 Copy the input files to your home directory
 
-```
+```sh
 cp /course_materials/bandstructure.tgz ~/
 ```
 
 Then untar and unzip it using:
 
-```
+```sh
 gunzip bandstructure.tgz 
 tar -xvf bandstructure.tar 
 ```
@@ -40,7 +40,7 @@ tar -xvf bandstructure.tar
 Move into the graphite directory, look at the CASTEP `.cell` and `.param` files and notice the differences from the previous single point energy runs.
 
 To the .param file the task (which lets CASTEP know what you want it to do) needs to be changed to:
-```
+```castep_param
 task     :       spectral
 spectral_task :  bandstructure
 
@@ -49,7 +49,7 @@ write_orbitals: true ! this is needed for orbitals2bands but not essential for t
 
 The .cell file requires a path through the Brillouin Zone along which you want the bandstructure to be plotted:
 
-```
+```castep_cell
 %BLOCK spectral_kpoint_path
 
     0.0000  0.00000 0.00000  ! G
@@ -64,19 +64,19 @@ The .cell file requires a path through the Brillouin Zone along which you want t
 ```
 Run CASTEP using:
 
-```
+```sh
 $ mpirun -np 16 castep.mpi graphite 
 ```
 Once the CASTEP calculation has finished a `graphite.bands` file will be present in the directory.  A band structure plot can be viewed by using the dispersion.pl tool.
 
-```
+```sh
 $ dispersion.pl -xg -bs -symmetry hexagonal graphite.bands
 ```
 The `-xg` option tells dispersion.pl that you are using grace to plot the band structure, the `-bs` option tells the script that you want to plot using CASTEP output files, the `-symmetry hexagonal` option labels the high symmetry points on the bands structure plot.
 
 When you view this band structure plot you will notice the bands are coloured from lowest to highest energy. Using information about the wavefunction CASTEP can improve this band structure plot, so bands are coloured due to the orbitals that contribute. The `orbitals2bands` tool can be used to alter the `Si.bands` file represent the orbitals that contribute to the bands. You will need to make sure you've run CASTEP with: 
 
-```
+```castep_param
 write_orbitals: True
 ```
 
@@ -84,7 +84,7 @@ set in the `.param` file. This will produce a `graphite.orbitals`. You can then 
 The program `orbitals2bands` overwrites your existing `.bands` file, so it's best to copy it to another file to preserve it
 
 
-```
+```sh
 $ cp graphite.bands graphite.bands.orig 
 $ orbitals2bands graphite
 ``` 
@@ -106,7 +106,7 @@ Compare the band structure of the Silicon and Aluminium crystals.
 
 In the iron directory there is a set of input files for iron. As iron is a magnetic system you need to instruct CASTEP that it is spin polarised.  You also need to set up the calculation with the total spin set to a non-zero value, in order to find the magnetic ground state. (If you're interested you could try removing the `spin : 1` line from the `Fe.param` file and see what happens).  You set the spin in the `.param` file:
 
-```
+```castep_param
 spin : 1
 spin_polarised : true
 ```
@@ -118,13 +118,13 @@ Run the iron computation using CASTEP and plot the band structure for iron using
 
 To plot the density of states of iron, we need to run CASTEP again, instead of computing the band structure along a high symmetry line, we compute it on a grid.  To your Fe.cell file, remove the spectral_kpoint_path block and replace it with:
 
-```
+```castep_cell
 SPECTRAL_KPOINT_MP_GRID 12 12 12
 ```
 
 Run CASTEP using these new input files then use the dos.pl plotting script
 
-```
+```sh
 dos.pl -xg -w 0.2 Fe.bands
 ```
 

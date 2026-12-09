@@ -17,7 +17,7 @@ this result.
 
 
 *ethanol.cell*
-```
+```castep_cell
 
 %BLOCK LATTICE_ABC
 6 6 6
@@ -42,7 +42,7 @@ O 5.746254 5.812705 5.6871
 ```
 
 *ethanol.param* <a name ="ethanol.param"></a>
-```
+```castep_param
 xc_functional   = PBE
 fix_occupancy   = true
 opt_strategy    = speed
@@ -52,7 +52,9 @@ cutoff_energy   = 300 eV
 
 Look at the [cell](../../documentation/Input_Files/cell_file.md) and [param](../../documentation/Input_Files/param_file.md) files. Note that the only special part of the `ethanol.param` file is
 
-`task = magres`
+```castep_param
+task = magres
+```
 
 Run a standard CASTEP calculation for ethanol. Look at the `ethanol.castep` output file. Towards the end, you should be able to find the isotropic chemical shielding, anisotropy, and asymmetry in a table like this:
 <a name="ethanol_result"></a>
@@ -138,13 +140,13 @@ A suitable &#963;<sub>ref</sub> for 1H is 30.97ppm.
 
 You can also use the Soprano command-line tool to process NMR data from CASTEP. In your regular CASTEP terminal on the VM, install the latest version (including symmetry support for `--reduce`) with:
 
-```bash
+```sh
 pip install "soprano[spglib]"
 ```
 
 You can then navigate to where your `.magres` file is and run something like:
 
-```bash
+```sh
 soprano nmr ethanol.magres --references H:30.97 --include MS_shift -g CH3,CH2
 ```
 
@@ -158,7 +160,7 @@ FILES:
 
 * diamond.cell
 
-```
+```castep_cell
 %block LATTICE_CART
 0 1.7 1.7
 1.7  0 1.7
@@ -177,7 +179,7 @@ symmetry_generate
 ```
 * diamond.param
 
-```
+```castep_param
 comment         = nmr testing
 iprint          = 1
 xc_functional = LDA
@@ -201,7 +203,7 @@ INSTRUCTIONS:
 
 The computational cost scales linearly with the number of kpoints (i.e. the number of points in the irreducible Brillouin Zone). For a large unit cell (i.e. a small BZ) it may be possible to get converged results using a single k-point. But which kpoint should we choose?
 For diamond we will look at 3 different k-points (0,0,0), (½,½,½) (¼,¼,¼). Specify the kpoint in the cell file using
-```
+```castep_cell
 %BLOCK KPOINTS_LIST
 0.25 0.25 0.25 1.0
 %ENDBLOCK KPOINTS_LIST
@@ -237,7 +239,7 @@ We will use the cell file
 
 and param file `alanine.param`
 
-```
+```castep_param
 fix_occupancy = true
 opt_strategy : speed
 task        = magres
@@ -247,7 +249,7 @@ xc_functional : PBE
 ```
 Note that the only difference to the previous param files is the line
 
-```
+```castep_param
 magres_task = nmr
 ```
 
@@ -300,7 +302,7 @@ For quartz we will use the cell file
 
 And the param file `quartz.param`
 
-```
+```castep_param
 cut_off_energy  = 600 eV
 xc_functional : PBE
 fix_occupancy = true

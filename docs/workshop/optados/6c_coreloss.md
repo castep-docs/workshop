@@ -1,4 +1,4 @@
-## Calculation of core-loss spectra for h-BN 
+## Calculation of core-loss spectra for h-BN
 
 We begin by running a CASTEP calculation using the files provided.  Note that we specify a pseudopotential file for one B atom and both N atom, and use an on-the-fly pseudopotential for the other B atom.  This looks a bit weird!  It is simply a way to only compute the EELS for one atomic site (core-loss spectra can only be computed for atoms described by on-the-fly potentials). An h-BN [`cell`](h-BN.cell) and [`param`](h-BN.param) file are provided. 
 
@@ -7,10 +7,10 @@ Execute OptaDOS using the OptaDOS input file provided and the file `hBN_core_edg
 ```
 B 1    K1       B:1
 ```
-	
-OptaDOS has also written a grace file 
 
-```
+OptaDOS has also written a grace file
+
+```sh
 $ xmgrace hBN_core_edge.agr
 ```
 
@@ -23,7 +23,7 @@ LAI_GAUSSIAN_WIDTH : 1.0
 
 The file `hBN_core_edge.dat` now has three columns. The third column is the broadened spectrum. To compare the broadened and un-broadened spectra 
 
-```
+```sh
 xmgrace hBN_core_edge_broad.agr hBN_core_edge.agr
 ```
 
@@ -34,13 +34,13 @@ LAI_LORENTZIAN_WIDTH : 0.5
 LAI_LORENTZIAN_SCALE : 0.1
 ```
 
-Now try running CASTEP and OptaDOS to produce a N K-edge 
+Now try running CASTEP and OptaDOS to produce a N K-edge
 
-### Including a core-hole 
+### Including a core-hole
 
 First we will include a core-hole on atom B:1.  To do this we add a modified pseudopotential string into the `hBN.cell` file
 
-```
+```castep_cell
 B:1  2|1.2|12|14|16|20:21{1s1.00}(qc=8)
 ```
 
@@ -75,17 +75,19 @@ The core-hole is created by removing a 1s electron from the electronic configura
    ============================================================
 ```
 
-The line 
+The line
 
 ```
    | "2|1.2|12|14|16|20:21(qc=8)"                             |
 ```
 
-specifies the parameters used to create the OFT B pseudopotential. We use this as a starting point and remove one of the core 1s electrons to create the core-hole pseudopotential by including `{1s1.00}`.  
+specifies the parameters used to create the OFT B pseudopotential. We use this as a starting point and remove one of the core 1s electrons to create the core-hole pseudopotential by including `{1s1.00}`.
 
-To maintain the neutrality of the cell, we include 
+To maintain the neutrality of the cell, we include
 
-`CHARGE : +1`
+```castep_param
+CHARGE : +1
+```
 
 in the `hBN.param` file.  Run the calculation.  Compare the K-edge from the core-hole calculation with the previous non-core-hole calculation.  
 
@@ -96,9 +98,4 @@ Other things to try include:
 * Include the core-hole on the N atom rather than the B
 * Compare your simulated spectra to experimental data (the EELS database is a good place to find experimental data) 
 * Compare to spectra from cubic BN
-* Calculating spectra from graphite (graphene) and diamond 
-
-
-
-
-
+* Calculating spectra from graphite (graphene) and diamond

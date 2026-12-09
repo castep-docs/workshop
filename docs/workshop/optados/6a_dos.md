@@ -21,7 +21,7 @@ This should take a couple of seconds to run.
 
 Perform an OptaDOS calculation.
 
-```
+```sh
 $ optados Si2
 ```
 
@@ -104,7 +104,7 @@ Finally OptaDOS shifts the Fermi level to 0 eV, for the output files.
 
 This file can be plotted by your favourite graph-plotting software. However, `optados` has made things easy and generated a  `Si2.adaptive.agr` file which is directly plottable using `xmgrace`.
 
-```
+```sh
 $ xmgrace Si2.adaptive.agr
 ```
 
@@ -148,6 +148,6 @@ Increasing the number of integration points has improved the band energy of the 
 
 Plotting the fixed broadened DOS over the adaptive we see the advantages of the adaptive broadening.
 
-```
+```sh
 xmgrace Si2.adaptive.agr Si2.fixed.agr
 ```

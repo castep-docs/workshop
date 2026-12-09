@@ -17,19 +17,27 @@ If you want more information about a particular CASTEP keyword, or you want to f
 * There is information on the [CASTEP website](http://www.castep.org).
 * CASTEP has an in built help option to assist with using particular keywords.  Information on using CASTEP can be seen by using:
 
-`$ castep.serial --help`
+```sh
+$ castep.serial --help
+```
 
 To get more information on a particular input file keyword (e.g. `kpoint_mp_grid`) use:
 
-`$ castep.serial --help kpoints_mp_grid`
+```sh
+$ castep.serial --help kpoints_mp_grid
+```
 
 If you don't know the keyword you need to use, then you can search on a particular keyword. This returns a list of keywords that you might be interested in, e.g. to look at all keywords which contain a reference to symmetry.
 
-`$ castep.serial --search symmetry`
+```sh
+$ castep.serial --search symmetry
+```
 
 Finally, to list all keywords, use:
 
-`$ castep.serial --search all`
+```sh
+$ castep.serial --search all
+```
 
 Note that the long-form arguments `--help` and `--search` can optionally be replaced with `-h` and `-s`, respectively.
 
@@ -37,11 +45,13 @@ Note that the long-form arguments `--help` and `--search` can optionally be repl
 ## Example 1 - Silicon
 1. Copy the files to your user directory
 
-`$ cp /course_materials/Si2.tar.gz .`
+```sh
+$ cp /course_materials/Si2.tar.gz .
+```
 
 2. Extract the files, then move into the new directory
 
-```
+```sh
 $ gunzip Si2.tgz
 $ tar -xvf Si2.tar
 $ cd Si2
@@ -50,7 +60,7 @@ $ cd Si2
 3. Examine the CASTEP input files `Si2.cell` and `Si2.param` using your favourite text editor (e.g. `nano`).
 The `Si_00.usp` file is a pseudopotential file, you do not need to understand it at the moment.
 
-```
+```sh
 $ nano Si2.cell
 $ nano Si2.param
 ```
@@ -83,7 +93,9 @@ Check the geometry of the input file is as expected before moving on to the next
 
 6. Now run CASTEP using the 2-atom input files.
 
-`$ castep.serial Si2`
+```sh
+$ castep.serial Si2
+```
 
 This should only take a few seconds and produce a readable output file `Si2.castep`. Examine this file and try to understand the meaning of the various parts. In particular check the section following the header which lists all of the input parameters, both explicit and default. Note what default values of the major parameters CASTEP chose where you did not specify them explicitly. (There will be some whose meaning has not been explained. Don't worry about these.) 
 
@@ -108,7 +120,7 @@ This `Si2.den_fmt` file is a formatted file produced by CASTEP that contains the
 * ### Vesta
 You will see a file called `Si2.den_fmt` which contains the charge density in a formatted (i.e. a human readable, ASCII file). We need to change this file into a format Vesta can read. Copy it to a file called `Si2.charg_frm`
 
-```
+```sh
 cp Si2.den_fmt Si2.charg_frm
 ```
 
@@ -118,7 +130,7 @@ Now edit the file `Si2.charg_frm` with a text editor to remove the first 11 line
 
 An alternative way to plot charge densities (and much more besides) is [c2x](https://www.c2x.org.uk). You can use c2x to convert the `.den_fmt` file to a `.xsf` file which can be read by Vesta:
 
-```
+```sh
 $ c2x -c Si2.den_fmt Si2.xsf
 ```
 

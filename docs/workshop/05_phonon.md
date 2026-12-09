@@ -26,7 +26,7 @@ BN is one of a family of Nitride semiconductors, which occurs in cubic Zincblend
 Your starting point will be the structure which is provided in the `.cell` file.  The [Phonons Manual](http://www.tcm.phy.cam.ac.uk/castep/Phonons_Guide/Castep_Phonons.html) contains a very similar example for the Wurtzite-structure polymorph of BN.
 Edit the `.cell` file using one of the text editors installed on the system (e.g. `nano`). Un-comment the `species_pot` block and change it to read
 
-```
+```castep_cell
 %block species_pot
 NCP
 %endblock species_pot
@@ -35,18 +35,18 @@ to select norm-conserving pseudopotentials.
 
 Choose the k-point set to use – **remove** any `block KPOINT_LIST` and replace with the line
 
-```
+```castep_cell
 kpoint_mp_grid 7 7 4
 ```
 and one to specify a gamma-point phonon wavevector
 
-```
+```castep_cell
 phonon_kpoint_mp_grid 1 1 1
 ```
 
 Have a look in the `.param` file, look up the meaning of any keywords you don’t know (you can use `castep.serial -h <keyword>`). Test your configuration using
 
-```
+```sh
 castep.serial --dryrun h-BN
 ```
 
@@ -55,7 +55,7 @@ This tells CASTEP to read the intput files and summaries the calculation in the 
 Check to see if any `.err` files are produced and fix issues, if any. If / when no errors are returned, congratulations.  You have set up the input files, and you can delete the dryrun .castep file.
 Once you have in place the `<seed>.cell` and `<seed>.param` files you are ready to submit the CASTEP job.  This is done using our general script:
 
-```
+```sh
 mpirun -n 16 castep.mpi  h-BN
 ```
 
@@ -65,7 +65,7 @@ which requests a 16-core parallel run. When it has finished, you can examine the
 
 We will use Castep’s tools to visualise the modes using the free JMol visualiser. Use secure file transfer to copy the `.phonon` file back to the PC where JMol is installed.  Start JMol (from the Applications->Software menu) and bring up a console window from the right-mouse menu. To use   the full power of the command-line and find the files it is most convenient to set JMol's current directory to the location of your working directory containing your   output files. (It is possible and simpler to drag and drop the `.phonon` file onto JMol window, but you need the power of the command line to display additional periodic repeats.)
 
-```
+```sh
 cd
 --- report the current directory
 cd .. or cd <subdir> -- navigate up/down the directory tree.
@@ -84,13 +84,13 @@ You can then use the `Tools->Vibrate` menu to turn on mode animation, and naviga
 
 The easiest way to generate a simple model IR spectrum is to use Castep’s `dos.pl` tool.  To display a plot, the command
 
-```
+```sh
 dos.pl -ir -xg h-BN.phonon
 ```
 
 will generate a plot script and use the `xmgrace` plotting program to display it.  You can create a `gnuplot` script instead of `xmgrace` by changing the `-xg` flag to `-gp`.  Alternatively you can generate a GNUPLOT script without plotting by
 
-```
+```sh
 dos.pl -ir -gp -np h-BN.phonon > h-BN-phonon.plt
 ```
 
@@ -100,7 +100,7 @@ dos.pl -ir -gp -np h-BN.phonon > h-BN-phonon.plt
 
 The calculation of a raman intensities is fairly expensive compared to infrared matrix elements and it is therefore not turned on by default however the `.param` file turned this on:
 
-```
+```castep_param
 CALCULATE_RAMAN : TRUE
 RAMAN_METHOD    : DFPT
 ```
@@ -142,7 +142,7 @@ Are all your frequencies positive?  If not, can you suggest why not?
 From $\Gamma$ point only calculations we now explore the whole of the Brillouin zone of phonon wavevectors.  Our example is the rocksalt-structured hydride, NaH which should run quickly enough to return results in a few minutes. Based on previous exercises, lectures and the user manual, you should be able to set up and run a DFPT phonon dispersion calculation and display a well converged set of dispersion curves.
 A starting point for your `.cell` file is:
 
-```
+```castep_cell
 %block lattice_cart
 2.0 2.0 0.0
 2.0 0.0 2.0
@@ -162,7 +162,7 @@ Also use norm-conserving pseudopotentials.
 
 A suitable list of points for the fine q-point path for an FCC crystal is:
 
-```
+```castep_cell
 %block phonon_fine_kpoint_path
 0.0 0.0 0.0   ! Gamma
 0.5 0.5 0.0   ! X (along Delta
@@ -183,13 +183,13 @@ The task here is to use the NaH example to compute and display not a dispersion 
 
 1. The calculation should be set up as a continuation.  If your previous run wrote a .check file named `NaH.check` for example, then the `.param` file should contain the line
 
-```
+```castep_param
 continuation : NaH.check
 ```
 
 2. Instead of a `%block phonon_fine_kpoint_list` in the `.cell` file, you can specify a grid
 
-```
+```castep_cell
 phonon_fine_kpoint_mp_grid 16 16 16
 ```
 
@@ -197,6 +197,6 @@ You can run CASTEP on just 1-4 processors for this
 You can try this several times with different fine q-point grids.
 	This will produce a  `.castep` and `.phonon` file as before.   You may analyse the .phonon file and generate a DOS using the `dos.pl` script
 
-```
+```sh
 dos.pl -xg NaH-dos.phonon
 ```

@@ -6,7 +6,7 @@ Examine the [file](MgO.cif). Look at the crystal structure with JMol or [MagresV
 
 Use Cif2Cell to convert this cif file to a cell file.
 
-```
+```sh
 cif2cell MgO.cif --program=castep -o MgO.cell
 ```
 
@@ -17,7 +17,7 @@ To obtain the conventional unit cell, use the --no-reduce option when running `c
 
 Using the `--export-cif-labels` option ensures that any site labels in the .cif file are used in the .cell file and thereby also in the .castep and .magres files. This is extremely useful for keeping track of equivalent/special sites. For example, you might do:
 
-```
+```sh
 cif2cell --export-cif-labels <seedname>.cif -p castep -o <seedname>.cell
 ```
 

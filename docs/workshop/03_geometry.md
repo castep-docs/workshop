@@ -10,85 +10,85 @@ Remember you can use `castep.serial --help` to assist you with finding the appro
 
 1. Create a new file, `H2.cell` using your favourite text editor, e.g.
 
-    ```
-    nano H2.cell
-    ```
+```sh
+nano H2.cell
+```
 
 2. Start by creating a lattice block in your cell file.
 
-    ```
-    %block lattice_abc
-    5 5 5
-    90 90 90
-    %endblock lattice_abc
-    ```
+```castep_cell
+%block lattice_abc
+5 5 5
+90 90 90
+%endblock lattice_abc
+```
 
-    or
+or
 
-    ```
-    %block lattice_cart
-    5 0 0
-    0 5 0
-    0 0 5
-    %endblock lattice_cart
-    ```
+```castep_cell
+%block lattice_cart
+5 0 0
+0 5 0
+0 0 5
+%endblock lattice_cart
+```
 
-	Will produce a cube 5 Angstroms long on each side.
+Will produce a cube 5 Angstroms long on each side.
 
-	**NOTE: ONLY USE ONE OF THESE TWO FORMATS**
+**NOTE: ONLY USE ONE OF THESE TWO FORMATS**
 
-	Q: Is this a big enough box to represent a molecule? (Recall Periodic Boundary Conditions)
+Q: Is this a big enough box to represent a molecule? (Recall Periodic Boundary Conditions)
 
-	A: You may wish to test this by changing the size of the box.
+A: You may wish to test this by changing the size of the box.
 
 3. Add atoms into our cell. This can be done either relative to the lattice vectors using
 
-    ```
-    %block positions_frac
-    H 0.5 0.5 0.5
-    H 0.5 0.5 0.2
-    %endblock positions_frac
-    ```
+```castep_cell
+%block positions_frac
+H 0.5 0.5 0.5
+H 0.5 0.5 0.2
+%endblock positions_frac
+```
 
-    or relative to the origin of the cell file
+or relative to the origin of the cell file
 
-    ```
-    %block positions_abs
-    H 3 3 3
-    H 3 3 4
-    %endblock positions_abs
-    ```
+```castep_cell
+%block positions_abs
+H 3 3 3
+H 3 3 4
+%endblock positions_abs
+```
 
-	Q: If you are varying the size of your unit cell for tests, which one will be more convenient?
+Q: If you are varying the size of your unit cell for tests, which one will be more convenient?
 
 4. Add final components to unit cell
 
-    ```
-    fix_all_cell: true
-    kpoint_mp_grid: 1 1 1
-    ```
+```castep_cell
+fix_all_cell: true
+kpoint_mp_grid: 1 1 1
+```
 
-	Q: Why do we only want to use a single k-point?
+Q: Why do we only want to use a single k-point?
 
-	Q: Why do we want to fix the lattice parameters rather than letting them relax?
+Q: Why do we want to fix the lattice parameters rather than letting them relax?
 
 5. Now close `H2.cell` and create a `H2.param` file.
 
-    In `H2.param` add
+In `H2.param` add
 
-    ```
-    Task: GeometryOptimisation
-    XC_Functional: LDA
-    Cut_Off_Energy: 300
-    ```
+```castep_param
+Task: GeometryOptimisation
+XC_Functional: LDA
+Cut_Off_Energy: 300
+```
 
-    If you want to get CASTEP to automatically print out the final structure, you can also add
+If you want to get CASTEP to automatically print out the final structure, you can also add
 
-    ```
-    write_cell_structure: true
-    ```
+```castep_param
+write_cell_structure: true
+```
 
-    You can now use `mpirun` (or your submission script!) to submit your geometry optimisation!
+You can now use `mpirun` (or your submission script!) to submit your geometry optimisation!
 
 6. Results Analysis
 
@@ -106,14 +106,16 @@ You may wish to split these between groups and discuss the results
 
 So far you've used the local density approximation (LDA) for the exchange-correlation functional in this exercise. Repeat your calculation with the `PBE` exchange-correlation functional (a popular GGA):
 
-* `xc_functional : PBE`
-* You may also want to consider a hybrid functional such as `HSE06` (though if you do this you will want to [use norm-conserving pseudopotentials](../documentation/Pseudopotentials/overview.md)) or the meta-GGA `RSCAN`
+```castep_param
+xc_functional : PBE`
+```
+You may also want to consider a hybrid functional such as `HSE06` (though if you do this you will want to [use norm-conserving pseudopotentials](../documentation/Pseudopotentials/overview.md)) or the meta-GGA `RSCAN`
 
 #### B. More Precise Structural Optimisations
 
 You may wish to have more precise structure for certain  calculations such as `NMR` or `Phonons`. These may be controlled in the `.param` file with
 
-```
+```castep_param
 geom_force_tol: 0.05 eV/ang
 geom_energy_tol: 2e-5 eV
 geom_stress_tol: 0.1 GPa
@@ -128,7 +130,7 @@ These are the default values; what happens to your final values when you alter t
 
 If you have a bad wavefunction you will get bad forces. To demonstrate this try adding
 
-```
+```castep_param
 elec_energy_tol: 0.1
 ```
 
@@ -148,14 +150,14 @@ This overwrites the default of `0.00001 ev` and will make the SCF convergence ve
 
   In `Si2.param`:
 
-  ```
+  ```castep_param
   task : geometry optimisation
   cut_off_energy : 160 eV
   ```
 
   In `Si2.cell`:
 
-  ```
+  ```castep_cell
   kpoints_MP_grid 8 8 8
   ```
 
@@ -176,7 +178,7 @@ This requires the use of cell constraints so that we force a large distance betw
 
 In your `.cell` file:
 
-```
+```castep_cell
 %block cell_constraints
 1 1 0
 3 4 5

@@ -37,27 +37,37 @@ Click the applications button in the bottom left and select software -> CASTEP. 
 !!! note
 You will have to run this additional command to load aliases to run CASTEP and its tools on the workspace:
 
-```$ source /course_materials/vm_aliases.sh```
+```sh
+$ source /course_materials/vm_aliases.sh
+```
 
 ### Accessing the CASTEP help system
 
 To search the castep help system for keywords containing castep:
 
-`castep.serial -s lattice`
+```sh
+castep.serial -s lattice
+```
 
 To view detailed information on a particular keyword:
 
-`castep.serial -h lattice_abc`
+```sh
+castep.serial -h lattice_abc
+```
 
 ### Running CASTEP
 
 To run castep in serial with Si2 as the seedname, type
 
-```$ castep.serial Si2```
+```sh
+$ castep.serial Si2
+```
 
 To run castep in parallel using 16 core (the maximum for these virutal machines) with same Si2 seedname, type
 
-```$ mpirun -n 16 castep.mpi Si2```
+```sh
+$ mpirun -n 16 castep.mpi Si2
+```
 
 
 ## Tutorial files
@@ -66,11 +76,15 @@ The files needed for these tutorials can be found by navigating from Application
 
 Make a folder called Si2 in your home directory:
 
-`mkdir ~/Si2`
+```sh
+mkdir ~/Si2
+```
 
 Then copy in the corresponding tutorial file:
 
-`cp /course_materials/Si2.tar.gz ~/Si2/`
+```sh
+cp /course_materials/Si2.tar.gz ~/Si2/
+```
 
 
 ## Summary of useful commands

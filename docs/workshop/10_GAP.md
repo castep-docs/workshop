@@ -20,7 +20,7 @@ After a set number of steps, or if the GAP predicts are large uncertainty, CASTE
 
 We will perform a silicon carbide molecular dynamics calculation. An example unit cell is given here:
 
-```
+```castep_cell
 %BLOCK LATTICE_CART
  4.350000  0.000000  0.000000
  0.000000  4.350000  0.000000
@@ -43,7 +43,7 @@ kpoint_mp_grid 4 4 4
 
 We will perform an MD simiulation with the following param file:
 
-```
+```castep_param
 cut_off_energy = 200 eV
 elec_energy_tol = 0.0001 eV
 finite_basis_corr = 0
@@ -73,7 +73,7 @@ Save these files as `SiC.cell` and `SiC.param`. These set up a standard non-ML c
 
 To enable the GAP OTF learning, we must add a section to the param file. First copy the param and cell files to a new folder and add the following section to `SiC.param`. 
 
-```
+```castep_param
 %BLOCK DEVEL_CODE
   ! generally turns on PP, this is needed together with "PP_HYBRID=T"
   PP=T
