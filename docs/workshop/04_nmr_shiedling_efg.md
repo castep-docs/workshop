@@ -338,6 +338,7 @@ INSTRUCTIONS:
 
 The Collaborative Computational Project for NMR Crystallography (CCP-NC) has a number of [tools](https://www.ccpnc.ac.uk/software) and [resources](https://www.ccpnc.ac.uk/docs) to help with CASTEP. In addition to the graphical user interface, [MagresView 2](https://ccp-nc.github.io/magresview-2/), the [Soprano](https://ccp-nc.github.io/soprano/) Python library is a useful way to analyse CASTEP output:
 
+* [Workshop slides (*MagresView 2 & Soprano*, PDF)](./files/nmr_tools_2026.pdf)
 * NMR-specific tutorials: [NMR parameters (`05a`)](https://ccp-nc.github.io/soprano/tutorials/05a-nmr-parameters.html), [2D spectra (`05b`)](https://ccp-nc.github.io/soprano/tutorials/05b-nmr-2d-spectra.html), and [tensors & spin systems (`05c`)](https://ccp-nc.github.io/soprano/tutorials/05c-nmr-tensors-spin-systems.html)
 * Command-line interface for common NMR tasks with `.magres` files: [Soprano CLI (`07`)](https://ccp-nc.github.io/soprano/tutorials/07-soprano-cli.html)
 * [Interactive browser-based `.magres` analyser](https://ccp-nc.github.io/soprano/_static/apps/magres_analysis.html) to explore NMR tensor conventions and parameters in your browser (no installation required)
