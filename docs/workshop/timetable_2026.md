@@ -17,7 +17,7 @@ Lunch 13:00-14:00
    	* 15:30-17:30 Practical Session 
 * Thursday
 	* 09:00-09:45 "CASTEP in Parallel" Ben Durham [notes](./files/Parallel_CASTEP___workshop_2025.pdf)
-	* 09:45-10:30 "Exchange and Correlation" Albert Bartók-Pártay [notes](./files/XC_251211.pdf)
+	* 09:45-10:30 "Exchange and Correlation" Albert Bartók-Pártay [notes](./files/XC_261210.pdf)
 	* 11:00-13:00 Practical Session
 	* 14:00-15:00 "A field guide to Pseudopotentials" Jonathan Yates [notes](./files/oxford_pseudo.pdf)
 	* 15:30-17:30 Practical Session 
